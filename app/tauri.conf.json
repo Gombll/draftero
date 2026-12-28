@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Draftero",
+  "version": "0.1.0",
+  "identifier": "local.draftero.app",
+  "build": { "frontendDist": "../ui/dist" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "Draftero", "width": 1180, "height": 760, "minWidth": 420, "minHeight": 560, "theme": "Dark", "backgroundColor": "#0a0d14" }],
+    "security": { "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' https://ddragon.leagueoflegends.com; connect-src 'self' ipc: http://ipc.localhost" }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+}

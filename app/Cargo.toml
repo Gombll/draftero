@@ -1,0 +1,25 @@
+[package]
+name = "draftero"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+model.workspace = true
+lcu.workspace = true
+engine.workspace = true
+data.workspace = true
+collector.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
+
+[build-dependencies]
+tauri-build = "2"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

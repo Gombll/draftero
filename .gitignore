@@ -1,0 +1,8 @@
+target/
+target-ui/
+ui/dist/pkg/
+/dist/
+*.sqlite*
+.env
+.claude/
+app/gen/

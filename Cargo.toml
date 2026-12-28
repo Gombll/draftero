@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "app", "ui"]
+default-members = ["crates/*", "app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+model = { path = "crates/model" }
+lcu = { path = "crates/lcu" }
+engine = { path = "crates/engine" }
+collector = { path = "crates/collector" }
+data = { path = "crates/data" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "net", "io-util", "fs"] }
+
+# Poco disco libre: sin símbolos de depuración completos.
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"

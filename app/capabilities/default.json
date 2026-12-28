@@ -1,0 +1,1 @@
+{"identifier":"default","description":"La interfaz solo escucha eventos; lo demás son órdenes propias.","windows":["main"],"permissions":["core:event:default"]}

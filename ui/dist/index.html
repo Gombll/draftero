@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draftero</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="start.js"></script>
+</head>
+<body>
+<!-- Lente: desplaza el fondo solo cerca de los bordes, como un vidrio grueso. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lens" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage href="lens.svg" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale=".12" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+</body>
+</html>
